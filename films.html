@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Films · Tamo Junto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tj.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="page">
+<div class="tj">
+<dc-import name="Header" lang="{{lang}}" on-lang="{{setLang}}" active="films" hint-size="100%,90px"></dc-import>
+
+<section class="gara">
+<div class="wrap pagehead">
+<p class="eyebrow eyebrow-gold">{{t.eyebrow}}</p>
+<h1 class="h1">{{t.h1}}</h1>
+<p class="lead">{{t.lead}}</p>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:48px;padding-bottom:88px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div>
+<p style="margin:0 0 10px;font-size:14px;font-weight:600;color:#1E2B47">{{t.byTheme}}</p>
+<div role="group" aria-label="{{t.byTheme}}" style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="8">
+<button onClick="{{th.pick}}" aria-pressed="{{th.pressed}}" style="{{th.style}}">{{th.label}}</button>
+</sc-for>
+</div>
+</div>
+<div>
+<p style="margin:0 0 10px;font-size:14px;font-weight:600;color:#1E2B47">{{t.byPlace}}</p>
+<div role="group" aria-label="{{t.byPlace}}" style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{places}}" as="pl" hint-placeholder-count="6">
+<button onClick="{{pl.pick}}" aria-pressed="{{pl.pressed}}" style="{{pl.style}}">{{pl.label}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+<p aria-live="polite" class="muted" style="margin:28px 0 0;font-size:15px">{{countText}}</p>
+<div class="grid-fill" style="margin-top:16px">
+<sc-for list="{{films}}" as="f" hint-placeholder-count="9">
+<a href="film-more-earth-will-fall.html" class="film">
+<div class="gara thumb">
+<span class="tag">{{f.theme}}</span>
+<span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#1E2B47"></path></svg></span>
+<sc-if value="{{f.soon}}" hint-placeholder-val="{{false}}"><span style="position:absolute;bottom:12px;right:12px;background:#F4EDE1;color:#1E2B47;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">{{t.post}}</span></sc-if>
+</div>
+<div style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1">
+<h2 style="margin:0;font-family:'Fraunces',Georgia,serif;font-size:21px;line-height:1.2;color:#1E2B47;font-weight:600">{{f.title}}</h2>
+<div class="muted" style="font-size:13px">{{f.meta}}</div>
+<p style="margin:4px 0 0;font-size:15px;line-height:1.55">{{f.blurb}}</p>
+</div>
+</a>
+</sc-for>
+</div>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+<div class="card" style="text-align:center;margin-top:16px">
+<p class="h3">{{t.emptyH}}</p>
+<button onClick="{{reset}}" class="btn" style="margin-top:16px">{{t.reset}}</button>
+</div>
+</sc-if>
+</section>
+
+<section style="background:#EADFCB">
+<div class="wrap" style="padding-top:56px;padding-bottom:56px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 480px;min-width:0">
+<h2 class="h2" style="color:#1E2B47;font-size:clamp(26px,3vw,34px)">{{t.screenH}}</h2>
+<p class="body" style="margin:10px 0 0;max-width:640px">{{t.screenP}}</p>
+</div>
+<a href="contact.html" class="btn btn-clay">{{t.screenBtn}}</a>
+</div>
+</section>
+
+<dc-import name="Footer" lang="{{lang}}" hint-size="100%,420px"></dc-import>
+</div>
+</template>
+<noscript><p style="padding:24px;font-family:sans-serif">This prototype needs JavaScript turned on.</p></noscript>
+<script src="assets/runtime.js"></script>
+<script src="assets/components.js"></script>
+<script>
+(function(){
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    let lang = 'en';
+    try { lang = localStorage.getItem('tj-lang') || 'en'; } catch (e) {}
+    this.state = { lang, theme: 'all', place: 'all' };
+  }
+  renderVals() {
+    const L = this.state.lang === 'pt' ? 'pt' : 'en';
+    const i = L === 'en' ? 0 : 1;
+    const T = {
+      en: { eyebrow: 'Film library', h1: 'Films that change the conversation', lead: 'Documentaries, community-led films and investigations, made with the people at the centre of the story. Filter by theme or by place.', byTheme: 'Theme', byPlace: 'Place', count: (n) => n + (n === 1 ? ' film' : ' films'), post: 'In post-production', emptyH: 'No films match both filters yet.', reset: 'Show all films', screenH: 'Want to screen one of our films?', screenP: 'We organise community, academic and civil society screenings, including mobile cinema in off-grid communities.', screenBtn: 'Ask about a screening' },
+      pt: { eyebrow: 'Acervo de filmes', h1: 'Filmes que mudam a conversa', lead: 'Documentários, filmes comunitários e investigações, feitos com as pessoas que estão no centro da história. Filtre por tema ou por lugar.', byTheme: 'Tema', byPlace: 'Lugar', count: (n) => n + (n === 1 ? ' filme' : ' filmes'), post: 'Em pós-produção', emptyH: 'Ainda não há filmes com esses dois filtros.', reset: 'Mostrar todos os filmes', screenH: 'Quer exibir um dos nossos filmes?', screenP: 'Organizamos sessões comunitárias, acadêmicas e para a sociedade civil, incluindo cinema itinerante em comunidades sem eletricidade.', screenBtn: 'Pergunte sobre uma sessão' }
+    };
+    const t = T[L];
+    const TH = { all: ['All', 'Todos'], ref: ['Refugees & asylum', 'Refúgio e asilo'], land: ['Land & environment', 'Terra e meio ambiente'], law: ['Access to law', 'Acesso à justiça'], health: ['Health', 'Saúde'], urban: ['Urban conflict', 'Conflito urbano'], gender: ['Gender', 'Gênero'], child: ['Child rights', 'Direitos da criança'] };
+    const PL = { all: ['Everywhere', 'Todos os lugares'], sl: ['Sierra Leone', 'Serra Leoa'], br: ['Brazil', 'Brasil'], gh: ['Ghana', 'Gana'], uk: ['United Kingdom', 'Reino Unido'], ip: ['Israel & Palestine', 'Israel e Palestina'] };
+    const all = [
+      { title: ['More Earth Will Fall', 'Vai Cair Mais Terra'], th: 'urban', pl: 'br', meta: ['Feature documentary · Dir. Sam Liebmann & Lee McKarkiel', 'Longa documental · Dir. Sam Liebmann e Lee McKarkiel'], blurb: ['Eight years with a family in Rocinha, caught between state power and drug trafficking.', 'Oito anos com uma família da Rocinha, entre o poder do Estado e o tráfico.'] },
+      { title: 'Voices from Ipswich', th: 'ref', pl: 'uk', meta: ['University of Bristol / ERC', 'University of Bristol / ERC'], blurb: ['Co-created with young refugees and asylum seekers about their own pursuit of freedom.', 'Cocriado com jovens refugiados e solicitantes de asilo sobre sua própria busca por liberdade.'] },
+      { title: 'Car Wash', th: 'ref', pl: 'uk', meta: ['University of Bristol / ERC', 'University of Bristol / ERC'], blurb: ['Asylum seekers, informal labour and the story the modern slavery narrative leaves out.', 'Solicitantes de asilo, trabalho informal e o que a narrativa sobre escravidão moderna deixa de fora.'] },
+      { title: 'Beyond the Nets', th: 'child', pl: 'gh', soon: true, meta: ['Co-produced with Apex Multimedia', 'Coprodução com a Apex Multimedia'], blurb: ['Lake Volta fishing communities answer the narratives told about them.', 'Comunidades pesqueiras do Lago Volta respondem às narrativas contadas sobre elas.'] },
+      { title: 'Stolen Children', th: 'child', pl: 'gh', soon: true, meta: ['Campaign film', 'Filme de campanha'], blurb: ['A voiceover co-written and performed by four young people from the island.', 'Narração coescrita e interpretada por quatro jovens da ilha.'] },
+      { title: 'Land-Grabbing and the Fight for Justice', th: 'land', pl: 'sl', meta: ['DW Documentary', 'DW Documentary'], blurb: ['Communities dispossessed of their land, and the legal campaigns fighting back.', 'Comunidades expulsas de suas terras e as campanhas jurídicas que resistem.'] },
+      { title: 'People Rising: Beside the Water', th: 'land', pl: 'sl', meta: ['Namati', 'Namati'], blurb: ['A community-led film on water access and environmental justice.', 'Um filme comunitário sobre acesso à água e justiça ambiental.'] },
+      { title: 'Lifting a Curse', th: 'law', pl: 'sl', meta: ['Namati / Met Film', 'Namati / Met Film'], blurb: ['Communities using legal empowerment to challenge harmful practices.', 'Comunidades usando o empoderamento jurídico para enfrentar práticas nocivas.'] },
+      { title: 'The Sun Does Shine', th: 'law', pl: 'uk', meta: ['BBC Radio 4 · Radio documentary', 'BBC Radio 4 · Documentário de rádio'], blurb: ['Anthony Ray Hinton’s thirty years on death row. Radio 4 Pick of the Week.', 'Os trinta anos de Anthony Ray Hinton no corredor da morte. Destaque da semana na Radio 4.'] },
+      { title: 'Diabetes in Sierra Leone', th: 'health', pl: 'sl', meta: ['DW Documentary', 'DW Documentary'], blurb: ['A growing crisis and the structural barriers facing those affected.', 'Uma crise crescente e as barreiras estruturais enfrentadas por quem é afetado.'] },
+      { title: 'Kush: Into the Mad World', th: 'health', pl: 'sl', meta: ['BBC Africa Eye', 'BBC Africa Eye'], blurb: ['The impact of the synthetic drug kush on communities.', 'O impacto da droga sintética kush nas comunidades.'] },
+      { title: 'Wahala: Coronavirus in Sierra Leone', th: 'health', pl: 'sl', meta: ['BBC Africa Eye · 6 episodes', 'BBC Africa Eye · 6 episódios'], blurb: ['The human experience of the COVID-19 pandemic, in six parts.', 'A experiência humana da pandemia de COVID-19, em seis partes.'] },
+      { title: 'The Husband School', th: 'gender', pl: 'sl', meta: ['Al Jazeera Witness', 'Al Jazeera Witness'], blurb: ['Challenging attitudes to domestic violence. UN SDG in Action Award 2018.', 'Questionando atitudes diante da violência doméstica. Prêmio UN SDG in Action 2018.'] },
+      { title: 'Lady P and the Sex Work Sisterhood', th: 'gender', pl: 'sl', meta: ['BBC Africa Eye', 'BBC Africa Eye'], blurb: ['Sex workers organising collectively to assert their rights and safety.', 'Trabalhadoras do sexo se organizando para defender seus direitos e sua segurança.'] },
+      { title: 'Voices Across the Wall', th: 'urban', pl: 'ip', meta: ['2007 · 37 min', '2007 · 37 min'], blurb: ['Israeli and Palestinian testimonies after the 2006 war.', 'Depoimentos de israelenses e palestinos após a guerra de 2006.'] }
+    ];
+    const chip = (on) => 'min-height:44px;padding:10px 16px;border-radius:999px;font:inherit;font-size:15px;font-weight:500;cursor:pointer;' + (on ? 'background:#1E2B47;color:#F4EDE1;border:1.5px solid #1E2B47' : 'background:transparent;color:#2A2420;border:1.5px solid #9C8B70');
+    const themes = Object.keys(TH).map((k) => ({ label: TH[k][i], pressed: String(this.state.theme === k), style: chip(this.state.theme === k), pick: () => this.setState({ theme: k }) }));
+    const places = Object.keys(PL).map((k) => ({ label: PL[k][i], pressed: String(this.state.place === k), style: chip(this.state.place === k), pick: () => this.setState({ place: k }) }));
+    const pick = all.filter((f) => (this.state.theme === 'all' || f.th === this.state.theme) && (this.state.place === 'all' || f.pl === this.state.place));
+    const tx = (v) => Array.isArray(v) ? v[i] : v;
+    const films = pick.map((f) => ({ title: tx(f.title), theme: TH[f.th][i], meta: PL[f.pl][i] + ' · ' + tx(f.meta), blurb: tx(f.blurb), soon: !!f.soon }));
+    return {
+      t, themes, places, films, lang: L,
+      countText: t.count(films.length),
+      empty: films.length === 0,
+      reset: () => this.setState({ theme: 'all', place: 'all' }),
+      setLang: (l) => this.setState({ lang: l })
+    };
+  }
+}
+TJ.mount(Component);
+})();
+</script>
+</body>
+</html>

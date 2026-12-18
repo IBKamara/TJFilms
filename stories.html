@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stories · Tamo Junto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tj.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="page">
+<div class="tj">
+<dc-import name="Header" lang="{{lang}}" on-lang="{{setLang}}" active="stories" hint-size="100%,90px"></dc-import>
+
+<section class="gara">
+<div class="wrap pagehead">
+<p class="eyebrow eyebrow-gold">{{t.eyebrow}}</p>
+<h1 class="h1">{{t.h1}}</h1>
+<p class="lead">{{t.lead}}</p>
+</div>
+</section>
+
+<section class="wrap sec">
+<a href="story-lake-volta.html" style="display:flex;flex-wrap:wrap;gap:32px;text-decoration:none;color:#2A2420;background:#FFFAF2;border:1px solid #E2D5BF;border-radius:6px;overflow:hidden">
+<div data-picture-slot="" style="flex:1 1 440px;min-height:320px;background:#D8C9B0;display:flex;align-items:center;justify-content:center;color:#5A4E40;font-size:14px">Story photo</div>
+<div style="flex:1 1 380px;min-width:0;padding:36px 36px 36px 4px;box-sizing:border-box">
+<p class="eyebrow">{{t.featured}} · {{featured.tag}}</p>
+<h2 class="h2" style="color:#1E2B47;font-size:clamp(28px,3.2vw,38px)">{{featured.title}}</h2>
+<p class="body" style="margin:16px 0 0">{{featured.excerpt}}</p>
+<p class="muted" style="margin:16px 0 0;font-size:14px">{{t.date}} · {{t.author}}</p>
+<span class="more" style="color:#7A4A10;margin-top:8px">{{t.read}}</span>
+</div>
+</a>
+
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:64px">
+<h2 class="h2" style="color:#1E2B47;font-size:clamp(26px,3vw,34px)">{{t.latest}}</h2>
+<div role="group" aria-label="{{t.filter}}" style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{tags}}" as="g" hint-placeholder-count="6">
+<button onClick="{{g.pick}}" aria-pressed="{{g.pressed}}" style="{{g.style}}">{{g.label}}</button>
+</sc-for>
+</div>
+</div>
+<div class="grid-fill" style="margin-top:28px;gap:32px">
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="5">
+<a href="story-lake-volta.html" style="text-decoration:none;color:#2A2420;display:flex;flex-direction:column;gap:10px">
+<div class="gara" aria-hidden="true" style="aspect-ratio:3 / 2;border-radius:6px"></div>
+<span class="eyebrow" style="margin:6px 0 0">{{p.tag}}</span>
+<span class="serif" style="font-size:22px;line-height:1.25;color:#1E2B47;font-weight:600">{{p.title}}</span>
+<span style="font-size:15px;line-height:1.6">{{p.excerpt}}</span>
+<span class="muted" style="font-size:14px">{{t.date}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="background:#EADFCB">
+<div class="wrap" style="padding-top:56px;padding-bottom:56px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 420px;min-width:0">
+<h2 class="h2" style="color:#1E2B47;font-size:clamp(24px,2.8vw,32px)">{{t.nlH}}</h2>
+<p class="body" style="margin:8px 0 0">{{t.nlP}}</p>
+</div>
+<form onSubmit="{{subscribe}}" style="flex:1 1 380px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+<sc-if value="{{subscribed}}" hint-placeholder-val="{{false}}">
+<p role="status" style="margin:0;font-weight:600;color:#1E2B47">{{t.nlThanks}}</p>
+</sc-if>
+<sc-if value="{{notSubscribed}}" hint-placeholder-val="{{true}}">
+<div style="flex:1 1 220px"><label class="label" for="nl-email">{{t.email}}</label><input id="nl-email" class="input" type="email" required="" autocomplete="email"></div>
+<button type="submit" class="btn btn-clay" style="min-height:48px">{{t.nlBtn}}</button>
+</sc-if>
+</form>
+</div>
+</section>
+
+<dc-import name="Footer" lang="{{lang}}" hint-size="100%,420px"></dc-import>
+</div>
+</template>
+<noscript><p style="padding:24px;font-family:sans-serif">This prototype needs JavaScript turned on.</p></noscript>
+<script src="assets/runtime.js"></script>
+<script src="assets/components.js"></script>
+<script>
+(function(){
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    let lang = 'en';
+    try { lang = localStorage.getItem('tj-lang') || 'en'; } catch (e) {}
+    this.state = { lang, tag: 'all', subscribed: false };
+  }
+  renderVals() {
+    const L = this.state.lang === 'pt' ? 'pt' : 'en';
+    const i = L === 'en' ? 0 : 1;
+    const T = {
+      en: { eyebrow: 'Stories', h1: 'Stories from the field', lead: 'Notes from our productions, screenings and workshops: what happened, what we learned, and what the communities we work with had to say.', featured: 'Featured', read: 'Read the story →', latest: 'Latest stories', filter: 'Filter stories by place', date: '[Date]', author: 'Sam Liebmann', nlH: 'Get new stories by email', nlP: 'An occasional update on new films, screenings and projects.', email: 'Email address', nlBtn: 'Subscribe', nlThanks: 'Thank you. You are on the list.' },
+      pt: { eyebrow: 'Histórias', h1: 'Histórias de campo', lead: 'Notas das nossas produções, sessões e oficinas: o que aconteceu, o que aprendemos e o que as comunidades com quem trabalhamos tinham a dizer.', featured: 'Destaque', read: 'Ler a história →', latest: 'Histórias recentes', filter: 'Filtrar histórias por lugar', date: '[Data]', author: 'Sam Liebmann', nlH: 'Receba novas histórias por e-mail', nlP: 'Novidades ocasionais sobre filmes, sessões e projetos.', email: 'E-mail', nlBtn: 'Inscrever-se', nlThanks: 'Obrigado. Você está na lista.' }
+    };
+    const PL = { all: ['All', 'Todas'], gh: ['Ghana', 'Gana'], br: ['Brazil', 'Brasil'], sl: ['Sierra Leone', 'Serra Leoa'], uk: ['United Kingdom', 'Reino Unido'] };
+    const all = [
+      { pl: 'gh', title: ['A cinema in the middle of the village: taking the rough cut back to Lake Volta', 'Um cinema no meio da aldeia: levando o primeiro corte de volta ao Lago Volta'], excerpt: ['Before finishing Beyond the Nets, we dubbed the rough cut into two local languages and screened it on the island. The discussion ran for hours.', 'Antes de finalizar Beyond the Nets, dublamos o primeiro corte em duas línguas locais e o exibimos na ilha. O debate durou horas.'] },
+      { pl: 'br', title: ['Back in Rocinha: filming with families first met in 2009', 'De volta à Rocinha: filmando com famílias que conhecemos em 2009'], excerpt: ['More than a year of filming in total since 2009, and a new documentary taking shape.', 'Mais de um ano de filmagens no total desde 2009, e um novo documentário ganhando forma.'] },
+      { pl: 'sl', title: ['Testing the impact toolkit with rural audiences', 'Testando o guia de impacto com o público rural'], excerpt: ['Mobile cinema screenings and audience surveys with Apex Multimedia Cooperative.', 'Sessões de cinema itinerante e questionários com o público, com a Apex Multimedia Cooperative.'] },
+      { pl: 'uk', title: ['What we learned editing Voices from Ipswich with its participants', 'O que aprendemos editando Voices from Ipswich com os participantes'], excerpt: ['Why participants moved the clips themselves, and why that changed the film.', 'Por que os participantes moveram as cenas eles mesmos, e como isso mudou o filme.'] },
+      { pl: 'uk', title: ['Car Wash on tour: screenings for practitioners in the UK and Brazil', 'Car Wash em circulação: sessões para profissionais no Reino Unido e no Brasil'], excerpt: ['Real-time audience feedback that shaped the final cut.', 'O retorno do público em tempo real que ajudou a definir o corte final.'] },
+      { pl: 'sl', title: ['Sugar Medicine: a drama about diabetes for rural audiences', 'Sugar Medicine: um drama sobre diabetes para o público rural'], excerpt: ['Developing an information drama with Help Madina charity.', 'Desenvolvendo um drama informativo com a organização Help Madina.'] }
+    ];
+    const chip = (on) => 'min-height:44px;padding:8px 16px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;' + (on ? 'background:#1E2B47;color:#F4EDE1;border:1.5px solid #1E2B47' : 'background:transparent;color:#2A2420;border:1.5px solid #9C8B70');
+    const tags = Object.keys(PL).map((k) => ({ label: PL[k][i], pressed: String(this.state.tag === k), style: chip(this.state.tag === k), pick: () => this.setState({ tag: k }) }));
+    const conv = (p) => ({ tag: PL[p.pl][i], title: p.title[i], excerpt: p.excerpt[i] });
+    const featured = conv(all[0]);
+    const posts = all.slice(1).filter((p) => this.state.tag === 'all' || p.pl === this.state.tag).map(conv);
+    return {
+      t: T[L], tags, featured, posts, lang: L,
+      subscribed: this.state.subscribed, notSubscribed: !this.state.subscribed,
+      subscribe: (e) => { e.preventDefault(); this.setState({ subscribed: true }); },
+      setLang: (l) => this.setState({ lang: l })
+    };
+  }
+}
+TJ.mount(Component);
+})();
+</script>
+</body>
+</html>

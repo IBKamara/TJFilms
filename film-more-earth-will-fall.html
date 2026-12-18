@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film: More Earth Will Fall · Tamo Junto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tj.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="page">
+<div class="tj">
+<dc-import name="Header" lang="{{lang}}" on-lang="{{setLang}}" active="films" hint-size="100%,90px"></dc-import>
+
+<section class="gara">
+<div class="wrap" style="padding-top:48px;padding-bottom:56px;color:#F4EDE1">
+<p class="crumb"><a href="films.html">{{t.crumb}}</a> / {{t.theme}}</p>
+<h1 class="h1">{{t.title}}</h1>
+<p style="margin:10px 0 0;font-family:'Fraunces',Georgia,serif;font-size:22px;color:#E9B866;font-style:italic">{{t.alt}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;font-size:15px;color:#E6DCCB">
+<span>{{t.dir}}</span><span>{{t.place}}</span><span>{{t.kind}}</span>
+</div>
+<div style="margin-top:32px;position:relative;aspect-ratio:16 / 9;max-width:1000px;border-radius:6px;overflow:hidden;background:#0F1626;border:1px solid #33416A">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#D9CDB8">
+<span style="width:76px;height:76px;border-radius:50%;background:#C8862A;display:flex;align-items:center;justify-content:center" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#1E1A14"></path></svg></span>
+<span style="font-size:14px">{{t.video}}</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<div class="split" style="gap:56px">
+<div style="flex:2 1 520px">
+<h2 class="h2" style="color:#1E2B47">{{t.aboutH}}</h2>
+<p class="lead" style="margin:20px 0 0">{{t.p1}}</p>
+<p class="body" style="margin:16px 0 0">{{t.p2}}</p>
+
+<h2 class="h2" style="color:#1E2B47;margin-top:56px">{{t.impactH}}</h2>
+<p class="body" style="margin:16px 0 0">{{t.p3}}</p>
+<div class="grid-auto" style="margin-top:28px;gap:16px">
+<div class="card" style="padding:22px"><div class="serif" style="font-size:40px;font-weight:600;color:#A4442B;line-height:1">25</div><div style="margin-top:8px;font-size:15px;line-height:1.5">{{t.stat1}}</div></div>
+<div class="card" style="padding:22px"><div class="serif" style="font-size:40px;font-weight:600;color:#A4442B;line-height:1">11</div><div style="margin-top:8px;font-size:15px;line-height:1.5">{{t.stat2}}</div></div>
+<div class="card" style="padding:22px"><div class="serif" style="font-size:40px;font-weight:600;color:#A4442B;line-height:1">2009</div><div style="margin-top:8px;font-size:15px;line-height:1.5">{{t.stat3}}</div></div>
+</div>
+<p class="body muted" style="margin:24px 0 0;font-size:15px">{{t.venues}}</p>
+
+<div class="card" style="margin-top:40px;background:#1E2B47;color:#F4EDE1;border:0">
+<p class="eyebrow eyebrow-gold">{{t.nextE}}</p>
+<p class="body" style="margin:0;color:#E6DCCB">{{t.next}}</p>
+</div>
+</div>
+
+<aside style="flex:1 1 300px">
+<div class="card">
+<h2 class="h3">{{t.festH}}</h2>
+<ul class="list" style="margin-top:12px">
+<li>Athens Ethnofest</li><li>Ethnografilm Paris</li><li>Scottish Mental Health Arts Festival</li><li>Frames of Mind, Cinematheque Vancouver</li><li>Favela Cine Clube, Providência, Rio</li>
+</ul>
+</div>
+<div class="card" style="margin-top:20px">
+<h2 class="h3">{{t.acadH}}</h2>
+<p style="margin:12px 0 0;font-size:15px;line-height:1.7">British Academy · King's College London · University of Bristol · PUC Rio · PUC São Paulo · CEBRAP · UFF · UFSCar · UERJ · USP · UNIRIO</p>
+</div>
+<div class="card" style="margin-top:20px">
+<h2 class="h3">{{t.watchH}}</h2>
+<p style="margin:10px 0 16px;font-size:15px;line-height:1.6">{{t.watchP}}</p>
+<a href="contact.html" class="btn btn-clay">{{t.watchBtn}}</a>
+</div>
+</aside>
+</div>
+</section>
+
+<section style="background:#EADFCB">
+<div class="wrap sec">
+<h2 class="h2" style="color:#1E2B47">{{t.relH}}</h2>
+<div class="grid-fill" style="margin-top:28px">
+<sc-for list="{{related}}" as="f" hint-placeholder-count="3">
+<a href="film-more-earth-will-fall.html" class="film">
+<div class="gara thumb"><span class="tag">{{f.theme}}</span><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#1E2B47"></path></svg></span></div>
+<div style="padding:18px"><h3 style="margin:0;font-family:'Fraunces',Georgia,serif;font-size:21px;color:#1E2B47;font-weight:600">{{f.title}}</h3><div class="muted" style="font-size:13px;margin-top:6px">{{f.meta}}</div></div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" lang="{{lang}}" hint-size="100%,420px"></dc-import>
+</div>
+</template>
+<noscript><p style="padding:24px;font-family:sans-serif">This prototype needs JavaScript turned on.</p></noscript>
+<script src="assets/runtime.js"></script>
+<script src="assets/components.js"></script>
+<script>
+(function(){
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    let lang = 'en';
+    try { lang = localStorage.getItem('tj-lang') || 'en'; } catch (e) {}
+    this.state = { lang };
+  }
+  renderVals() {
+    const L = this.state.lang === 'pt' ? 'pt' : 'en';
+    const T = {
+      en: {
+        crumb: 'Films', theme: 'Urban conflict', title: 'More Earth Will Fall', alt: 'Vai Cair Mais Terra',
+        dir: 'Directed by Sam Liebmann and Lee McKarkiel', place: 'Rocinha, Rio de Janeiro, Brazil', kind: 'Feature documentary',
+        video: 'Trailer: YouTube or Vimeo embed',
+        aboutH: 'About the film',
+        p1: 'Filmed over eight years in Rocinha, one of Brazil’s largest favelas, More Earth Will Fall follows a family caught between state power and drug trafficking as they struggle to build a life in peace.',
+        p2: 'It offers an intimate portrait of life in the favela that is absent from much of the sensationalist coverage in mainstream media. It is not a film about violence; it is a film about what it means to build a life in the midst of it.',
+        impactH: 'Impact and outreach',
+        p3: 'The film was accompanied by a UK–Brazil impact programme with the University of São Paulo’s Centro de Estudos da Metrópole, using the film as a starting point for dialogue on social issues and community-led filmmaking, combined with participatory filmmaking workshops.',
+        stat1: 'screenings and forums across São Paulo and Rio de Janeiro', stat2: 'universities and institutions hosted talks and debates', stat3: 'the year filming began in Rocinha',
+        venues: 'Venues included Cine Olido, Unibes Cultural, Projeto ComCom and Cine Matilha.',
+        nextE: 'In development', next: 'Filming in Rocinha continues with many of the same participants first filmed in 2009. A new documentary drawing on this material is in development.',
+        festH: 'Festivals and screenings', acadH: 'Academic engagement', watchH: 'Screen this film', watchP: 'Interested in a community, university or festival screening?', watchBtn: 'Get in touch',
+        relH: 'Related films'
+      },
+      pt: {
+        crumb: 'Filmes', theme: 'Conflito urbano', title: 'Vai Cair Mais Terra', alt: 'More Earth Will Fall',
+        dir: 'Direção de Sam Liebmann e Lee McKarkiel', place: 'Rocinha, Rio de Janeiro, Brasil', kind: 'Longa documental',
+        video: 'Trailer: vídeo do YouTube ou Vimeo',
+        aboutH: 'Sobre o filme',
+        p1: 'Filmado ao longo de oito anos na Rocinha, uma das maiores favelas do Brasil, Vai Cair Mais Terra acompanha uma família entre o poder do Estado e o tráfico, em sua luta para construir uma vida em paz.',
+        p2: 'O filme oferece um retrato íntimo da vida na favela, ausente da maior parte da cobertura sensacionalista da grande mídia. Não é um filme sobre violência; é um filme sobre o que significa construir uma vida no meio dela.',
+        impactH: 'Impacto e difusão',
+        p3: 'O filme veio acompanhado de um programa de impacto Reino Unido–Brasil com o Centro de Estudos da Metrópole da Universidade de São Paulo, usando o filme como ponto de partida para o diálogo sobre questões sociais e cinema comunitário, junto com oficinas de cinema participativo.',
+        stat1: 'sessões e debates em São Paulo e no Rio de Janeiro', stat2: 'universidades e instituições receberam palestras e debates', stat3: 'o ano em que as filmagens começaram na Rocinha',
+        venues: 'Entre os locais estiveram o Cine Olido, a Unibes Cultural, o Projeto ComCom e o Cine Matilha.',
+        nextE: 'Em desenvolvimento', next: 'As filmagens na Rocinha continuam com muitos dos mesmos participantes filmados pela primeira vez em 2009. Um novo documentário a partir desse material está em desenvolvimento.',
+        festH: 'Festivais e sessões', acadH: 'Diálogo acadêmico', watchH: 'Exiba este filme', watchP: 'Tem interesse em uma sessão comunitária, universitária ou em festival?', watchBtn: 'Fale conosco',
+        relH: 'Filmes relacionados'
+      }
+    };
+    const related = L === 'en'
+      ? [{ title: 'Voices Across the Wall', theme: 'Urban conflict', meta: 'Israel & Palestine · 2007' }, { title: 'Car Wash', theme: 'Refugees & asylum', meta: 'United Kingdom · screened in Brazil' }, { title: 'Beyond the Nets', theme: 'Child rights', meta: 'Ghana · in post-production' }]
+      : [{ title: 'Voices Across the Wall', theme: 'Conflito urbano', meta: 'Israel e Palestina · 2007' }, { title: 'Car Wash', theme: 'Refúgio e asilo', meta: 'Reino Unido · exibido no Brasil' }, { title: 'Beyond the Nets', theme: 'Direitos da criança', meta: 'Gana · em pós-produção' }];
+    return { t: T[L], related, lang: L, setLang: (l) => this.setState({ lang: l }) };
+  }
+}
+TJ.mount(Component);
+})();
+</script>
+</body>
+</html>

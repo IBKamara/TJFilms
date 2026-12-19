@@ -1,0 +1,54 @@
+body{margin:0;background:#F4EDE1}
+a{color:#7A4A10}a:hover{color:#4E2F08}
+.tj{font-family:'Work Sans',system-ui,sans-serif;color:#2A2420;background:#F4EDE1;min-width:0}
+.serif{font-family:'Fraunces',Georgia,serif}
+.cloth{background:repeating-linear-gradient(90deg,#1E2B47 0 18px,#C8862A 18px 22px,#1E2B47 22px 40px,#A4442B 40px 44px,#F4EDE1 44px 48px)}
+.gara{background-color:#1E2B47;background-image:radial-gradient(circle at 50% 50%,rgba(244,237,225,.16) 0 3px,transparent 4px),radial-gradient(circle at 0 0,rgba(244,237,225,.08) 0 10px,transparent 11px);background-size:28px 28px,56px 56px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px;box-sizing:border-box}
+.narrow{max-width:820px}
+.sec{padding-top:88px;padding-bottom:88px}
+.h1{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(36px,5.4vw,66px);line-height:1.05}
+.h2{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(30px,4.2vw,44px);line-height:1.1}
+.h3{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:24px;line-height:1.2;color:#1E2B47}
+.eyebrow{margin:0 0 12px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#A4442B}
+.eyebrow-gold{color:#E9B866}
+.lead{font-size:19px;line-height:1.65}
+.body{font-size:16px;line-height:1.7}
+.muted{color:#6B5E4E}
+.card{background:#FFFAF2;border:1px solid #E2D5BF;border-radius:6px;padding:28px;box-sizing:border-box}
+.btn{display:inline-block;background:#C8862A;color:#1E1A14;text-decoration:none;padding:14px 26px;border-radius:999px;font-weight:600;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{color:#1E1A14;background:#D69538}
+.btn-clay{background:#A4442B;color:#FFF8EE}.btn-clay:hover{background:#8F3A24;color:#FFF8EE}
+.btn-line{background:transparent;border:1.5px solid currentColor;color:inherit}
+.more{display:inline-block;font-weight:600;padding:10px 0}
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px}
+.grid-fill{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:24px}
+.split{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.split>*{flex:1 1 420px;min-width:0}
+.pagehead{color:#F4EDE1;padding-top:72px;padding-bottom:64px}
+.pagehead .lead{color:#E6DCCB;max-width:760px;margin:20px 0 0}
+.crumb{font-size:14px;color:#E9B866;margin:0 0 16px}.crumb a{color:#E9B866}
+.film{background:#FFFAF2;border:1px solid #E2D5BF;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:#2A2420}
+.film:hover{border-color:#C8862A;color:#2A2420}
+.thumb{aspect-ratio:16/9;position:relative}
+.tag{position:absolute;top:12px;left:12px;background:#C8862A;color:#1E1A14;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(244,237,225,.92);display:flex;align-items:center;justify-content:center}
+.label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.input{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;border:1.5px solid #9C8B70;border-radius:6px;background:#FFFAF2;font:inherit;font-size:16px;color:#2A2420}
+.input:focus{outline:3px solid #C8862A;outline-offset:1px}
+.list{margin:0;padding-left:20px;font-size:16px;line-height:1.8}
+.nav-links{display:flex;flex-wrap:wrap;gap:4px 22px;order:1}
+.hd-right{order:2}.menu-btn{display:none}.mob-only{display:none}
+@media (max-width:820px){
+.wrap{padding-left:20px;padding-right:20px}.sec{padding-top:56px;padding-bottom:56px}
+.pagehead{padding-top:48px;padding-bottom:44px}
+.nav-links{display:none;order:3;width:100%;flex-direction:column;gap:0;border-top:1px solid #DCCFB9}
+.nav-links.open{display:flex}.nav-links a{border-bottom:1px solid #E5DAC6}
+.menu-btn{display:inline-flex}.desk-only{display:none}.mob-only{display:block}
+.hero{min-height:520px!important}.lead{font-size:17px}
+}
+
+.cloth{background:#B33A2C url(cloth.svg) repeat-x left center;background-size:auto 100%}
+.cloth-thin{background:#B33A2C url(cloth-thin.svg) repeat-x left center;background-size:auto 100%}
+.cloth-band{height:25px}
+.cloth-move{animation:tj-film 14s linear infinite}@keyframes tj-film{from{background-position:0 50%}to{background-position:-312.5px 50%}}@media (prefers-reduced-motion:reduce){.cloth-move{animation:none}}

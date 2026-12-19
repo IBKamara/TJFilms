@@ -50,5 +50,5 @@ a{color:#7A4A10}a:hover{color:#4E2F08}
 
 .cloth{background:#B33A2C url(cloth.svg) repeat-x left center;background-size:auto 100%}
 .cloth-thin{background:#B33A2C url(cloth-thin.svg) repeat-x left center;background-size:auto 100%}
-.cloth-band{height:16px}
+.cloth-band{height:25px}
 @media (max-width:820px){.cloth-band{height:12px}}

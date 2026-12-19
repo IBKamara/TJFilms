@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work with us · Tamo Junto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tj.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="page">
+<div class="tj">
+<dc-import name="Header" lang="{{lang}}" on-lang="{{setLang}}" active="work" hint-size="100%,90px"></dc-import>
+
+<section class="gara">
+<div class="wrap pagehead">
+<p class="eyebrow eyebrow-gold">{{t.eyebrow}}</p>
+<h1 class="h1" style="max-width:900px">{{t.h1}}</h1>
+<p class="lead">{{t.lead}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
+<a href="#academic" class="btn">{{t.jumpA}}</a>
+<a href="#ngo" class="btn btn-line" style="color:#F4EDE1">{{t.jumpN}}</a>
+</div>
+</div>
+</section>
+
+<!-- Academic -->
+<section id="academic" class="wrap sec">
+<div class="split">
+<div>
+<p class="eyebrow">{{t.aE}}</p>
+<h2 class="h2" style="color:#1E2B47">{{t.aH}}</h2>
+</div>
+<div>
+<p class="lead" style="margin:0">{{t.aP1}}</p>
+<p class="body" style="margin:16px 0 0">{{t.aP2}}</p>
+</div>
+</div>
+<div class="grid-auto" style="margin-top:48px">
+<sc-for list="{{how}}" as="h" hint-placeholder-count="3">
+<div class="card">
+<div class="cloth-thin" aria-hidden="true" style="height:12px;width:72px;margin-bottom:18px"></div>
+<h3 class="h3">{{h.t}}</h3>
+<p class="body" style="margin:10px 0 0">{{h.d}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- Funded projects -->
+<section class="gara" style="color:#F4EDE1">
+<div class="wrap sec">
+<p class="eyebrow eyebrow-gold">{{t.fE}}</p>
+<h2 class="h2">{{t.fH}}</h2>
+<div class="grid-auto" style="margin-top:36px">
+<div style="background:#F4EDE1;color:#2A2420;border-radius:6px;padding:32px">
+<p class="eyebrow" style="margin-bottom:8px">AHRC Mission Award</p>
+<h3 class="h3" style="font-size:28px">{{t.f1H}}</h3>
+<p class="body" style="margin:12px 0 0">{{t.f1P}}</p>
+</div>
+<div style="background:#F4EDE1;color:#2A2420;border-radius:6px;padding:32px">
+<p class="eyebrow" style="margin-bottom:8px">Knowledge Exchange Award · University for the Creative Arts</p>
+<h3 class="h3" style="font-size:28px">Solo Filmmaking to Community Impact</h3>
+<p class="body" style="margin:12px 0 0">{{t.f2P}}</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Case studies -->
+<section class="wrap sec">
+<p class="eyebrow">{{t.cE}}</p>
+<h2 class="h2" style="color:#1E2B47;max-width:820px">{{t.cH}}</h2>
+<p class="body" style="margin:16px 0 0;max-width:760px">{{t.cP}}</p>
+<div style="display:flex;flex-direction:column;gap:24px;margin-top:40px">
+<sc-for list="{{cases}}" as="c" hint-placeholder-count="3">
+<article class="card" style="display:flex;flex-wrap:wrap;gap:24px 40px;padding:32px">
+<div style="flex:1 1 260px;min-width:0">
+<p class="eyebrow" style="margin-bottom:6px">{{c.scale}}</p>
+<h3 class="h3" style="font-size:26px">{{c.title}}</h3>
+<p class="muted" style="margin:8px 0 0;font-size:14px;line-height:1.5">{{c.funder}}</p>
+</div>
+<div style="flex:2 1 420px;min-width:0">
+<p class="body" style="margin:0">{{c.text}}</p>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<!-- Principles -->
+<section style="background:#EADFCB">
+<div class="wrap sec">
+<h2 class="h2" style="color:#1E2B47">{{t.pH}}</h2>
+<div class="grid-auto" style="margin-top:36px;gap:28px">
+<sc-for list="{{principles}}" as="p" hint-placeholder-count="5">
+<div style="border-top:3px solid #A4442B;padding-top:14px">
+<h3 class="h3" style="font-size:21px">{{p.t}}</h3>
+<p style="margin:8px 0 0;font-size:15px;line-height:1.65">{{p.d}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- NGO -->
+<section id="ngo" class="wrap sec">
+<div class="split">
+<div>
+<p class="eyebrow">{{t.nE}}</p>
+<h2 class="h2" style="color:#1E2B47">{{t.nH}}</h2>
+<p class="lead" style="margin:20px 0 0">{{t.nP}}</p>
+<div data-picture-slot="" style="margin-top:28px;width:100%;aspect-ratio:3 / 2;background:#D8C9B0;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#5A4E40;font-size:14px">Screening or workshop photo</div>
+</div>
+<div>
+<h3 class="h3">{{t.nList}}</h3>
+<ul style="list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:14px">
+<sc-for list="{{ngo}}" as="n" hint-placeholder-count="7">
+<li style="display:flex;gap:14px;align-items:flex-start;font-size:16px;line-height:1.6"><span aria-hidden="true" style="flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:#C8862A"></span><span>{{n}}</span></li>
+</sc-for>
+</ul>
+<div class="card" style="margin-top:32px">
+<h3 class="h3" style="font-size:21px">{{t.dH}}</h3>
+<p class="body" style="margin:10px 0 0">{{t.dP}}</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Budget CTA -->
+<section style="background:#1E2B47;color:#F4EDE1">
+<div class="wrap" style="padding-top:64px;padding-bottom:64px;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 520px;min-width:0">
+<h2 class="h2" style="font-size:clamp(26px,3.2vw,36px)">{{t.bH}}</h2>
+<p class="body" style="margin:12px 0 0;color:#E6DCCB;max-width:680px">{{t.bP}}</p>
+</div>
+<a href="contact.html" class="btn">{{t.bBtn}}</a>
+</div>
+</section>
+
+<dc-import name="Footer" lang="{{lang}}" hint-size="100%,420px"></dc-import>
+</div>
+</template>
+<noscript><p style="padding:24px;font-family:sans-serif">This prototype needs JavaScript turned on.</p></noscript>
+<script src="assets/runtime.js"></script>
+<script src="assets/components.js"></script>
+<script>
+(function(){
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    let lang = 'en';
+    try { lang = localStorage.getItem('tj-lang') || 'en'; } catch (e) {}
+    this.state = { lang };
+  }
+  renderVals() {
+    const L = this.state.lang === 'pt' ? 'pt' : 'en';
+    const T = {
+      en: {
+        eyebrow: 'Work with us', h1: 'Film for research, advocacy and change',
+        lead: 'We partner with academic institutions, NGOs and health organisations to generate knowledge, drive public engagement and contribute to real-world change.',
+        jumpA: 'For academics & researchers', jumpN: 'For NGOs & civil society',
+        aE: 'Academics & researchers', aH: 'Film as a research instrument and an impact tool',
+        aP1: 'Tamo Junto works as a partner in academic research projects, supporting knowledge exchange, public engagement and the translation of research beyond academic audiences.',
+        aP2: 'We have experience of working within REF impact frameworks, research ethics and grant timelines, and we welcome enquiries from researchers at all career stages.',
+        fE: 'Current funded projects', fH: 'Partnerships with AHRC- and ERC-funded research',
+        f1H: 'Slavery and its Legacies: Collaboration, Memory and Change',
+        f1P: 'A three-year international project between the UK, Brazil, Ghana and Dominica on how the legacies of transatlantic slavery are remembered and who controls those narratives. We train young filmmakers from marginalised communities to co-create films, with curators and academics joining the workshops as collaborators.',
+        f2P: 'With a researcher at the University for the Creative Arts and Apex Multimedia Cooperative, we are co-designing a toolkit for film for social impact in Sierra Leone, tested with mobile cinema screenings in rural communities.',
+        cE: 'Case studies', cH: 'What a participatory film project looks like in practice',
+        cP: 'Each project is different, but the principles stay the same: genuine participant involvement, ethics at the centre, and a distribution strategy designed to reach the audiences that matter.',
+        pH: 'What our projects have in common',
+        nE: 'NGOs & civil society', nH: 'A practical, powerful tool for advocacy',
+        nP: 'For organisations on the front line of inequality, rights and social change, we bring long experience of working in complex, sensitive and under-resourced environments.',
+        nList: 'We can support you to:',
+        dH: 'Distribution is designed, not assumed',
+        dP: 'Reaching the right audience is as important as the film itself: impact screening tours, as with More Earth Will Fall in Brazil; mobile cinema for off-grid communities in Sierra Leone; and targeted academic and civil society screenings for the people who can act.',
+        bH: 'Film does not need a large budget to be effective.',
+        bP: 'What is possible scales with the resources available. Ask us for our budget and process guide to see what a project could look like for you.',
+        bBtn: 'Request the guide'
+      },
+      pt: {
+        eyebrow: 'Trabalhe conosco', h1: 'Cinema para pesquisa, incidência e mudança',
+        lead: 'Fazemos parcerias com instituições acadêmicas, ONGs e organizações de saúde para gerar conhecimento, ampliar o engajamento público e contribuir para mudanças reais.',
+        jumpA: 'Para acadêmicos e pesquisadores', jumpN: 'Para ONGs e sociedade civil',
+        aE: 'Acadêmicos e pesquisadores', aH: 'O cinema como instrumento de pesquisa e ferramenta de impacto',
+        aP1: 'A Tamo Junto atua como parceira em projetos de pesquisa acadêmica, apoiando o intercâmbio de conhecimento, o engajamento público e a tradução da pesquisa para além do público acadêmico.',
+        aP2: 'Temos experiência com os critérios de impacto do REF, a ética em pesquisa e os prazos dos financiamentos, e recebemos contatos de pesquisadores em todas as etapas da carreira.',
+        fE: 'Projetos financiados em andamento', fH: 'Parcerias em pesquisas financiadas pelo AHRC e pelo ERC',
+        f1H: 'Escravidão e seus legados: colaboração, memória e mudança',
+        f1P: 'Um projeto internacional de três anos entre Reino Unido, Brasil, Gana e Dominica sobre como os legados da escravidão transatlântica são lembrados e quem controla essas narrativas. Formamos jovens cineastas de comunidades marginalizadas para cocriar filmes, com curadores e acadêmicos participando das oficinas como colaboradores.',
+        f2P: 'Com pesquisadores da University for the Creative Arts e a Apex Multimedia Cooperative, estamos criando um guia de cinema para impacto social em Serra Leoa, testado em sessões de cinema itinerante em comunidades rurais.',
+        cE: 'Estudos de caso', cH: 'Como é, na prática, um projeto de cinema participativo',
+        cP: 'Cada projeto é diferente, mas os princípios são os mesmos: participação real, ética no centro e uma estratégia de distribuição pensada para chegar ao público que importa.',
+        pH: 'O que nossos projetos têm em comum',
+        nE: 'ONGs e sociedade civil', nH: 'Uma ferramenta prática e poderosa de incidência',
+        nP: 'Para organizações na linha de frente contra a desigualdade e pela defesa de direitos, trazemos longa experiência em contextos complexos, sensíveis e com poucos recursos.',
+        nList: 'Podemos ajudar a:',
+        dH: 'A distribuição é planejada, não presumida',
+        dP: 'Chegar ao público certo é tão importante quanto o próprio filme: circuitos de exibição com debate, como Vai Cair Mais Terra no Brasil; cinema itinerante para comunidades sem eletricidade em Serra Leoa; e sessões dirigidas a acadêmicos e à sociedade civil, para quem pode agir.',
+        bH: 'O cinema não precisa de um grande orçamento para ser eficaz.',
+        bP: 'O que é possível depende dos recursos disponíveis. Peça nosso guia de orçamento e processo para ver como seria um projeto para você.',
+        bBtn: 'Solicitar o guia'
+      }
+    };
+    const how = L === 'en' ? [
+      { t: 'Part of the research process', d: 'Pre-production sessions are structured spaces for community consultation and collaborative inquiry. Filmmaking itself generates data, builds relationships and opens access that conventional methods may not.' },
+      { t: 'A research output and impact tool', d: 'Film extends the reach of research and is especially effective with policy-makers, practitioners and civil society. It supports engagement strategies and can strengthen REF impact case studies.' },
+      { t: 'What communities gain', d: 'Participants build skills, confidence and new networks. For communities excluded from academic and public debate, it is a concrete way to redress the power imbalance and reclaim the narrative.' }
+    ] : [
+      { t: 'Parte do processo de pesquisa', d: 'As sessões de pré-produção são espaços estruturados de consulta à comunidade e investigação colaborativa. A própria produção gera dados, constrói relações e abre acessos que métodos convencionais talvez não alcancem.' },
+      { t: 'Resultado de pesquisa e ferramenta de impacto', d: 'O filme amplia o alcance da pesquisa e é especialmente eficaz com formuladores de políticas, profissionais e sociedade civil. Apoia estratégias de engajamento e pode fortalecer estudos de caso de impacto do REF.' },
+      { t: 'O que as comunidades ganham', d: 'Os participantes desenvolvem habilidades, confiança e novas redes. Para comunidades excluídas do debate acadêmico e público, é uma forma concreta de corrigir o desequilíbrio de poder e retomar a narrativa.' }
+    ];
+    const cases = L === 'en' ? [
+      { scale: 'Large scale · ERC', title: 'Voices from Ipswich and Car Wash', funder: 'Modern Marronage: The Pursuit and Practice of Freedom, University of Bristol', text: 'Two films with young asylum seekers and refugees in East Anglia. Workshops built trust before technique; participants shaped the edit in hands-on sessions; an immigration lawyer reviewed the cut; and distribution was decided collectively. Car Wash then screened to modern-slavery practitioners across UK cities and in Brazil, with structured feedback shaping the final cut.' },
+      { scale: 'Small budget · £6,000', title: 'Impact Toolkit, Sierra Leone', funder: 'Knowledge Exchange Award, University for the Creative Arts', text: 'A focused project with local filmmakers and Apex Multimedia Cooperative: participatory design, test screenings by mobile cinema in rural communities, and structured surveys to gather evidence of reach and audience response. A modest, replicable model.' },
+      { scale: 'International · AHRC', title: 'Slavery and its Legacies', funder: 'AHRC Mission Award, International Collaboration', text: 'Three years across Brazil, Ghana, the UK and Dominica. Young filmmakers make the films themselves, with online sessions linking groups in the UK, Brazil and Sierra Leone. Sam’s fluent Portuguese is central to the Brazil strand; Apex provides remote mentoring in Sierra Leone.' }
+    ] : [
+      { scale: 'Grande escala · ERC', title: 'Voices from Ipswich e Car Wash', funder: 'Modern Marronage: The Pursuit and Practice of Freedom, University of Bristol', text: 'Dois filmes com jovens solicitantes de asilo e refugiados no leste da Inglaterra. As oficinas construíram confiança antes da técnica; os participantes moldaram a edição em sessões práticas; um advogado de imigração revisou o corte; e a distribuição foi decidida coletivamente. Car Wash foi exibido para profissionais da área de escravidão moderna em várias cidades do Reino Unido e no Brasil, e o retorno do público ajudou a definir o corte final.' },
+      { scale: 'Orçamento pequeno · £6.000', title: 'Guia de impacto, Serra Leoa', funder: 'Knowledge Exchange Award, University for the Creative Arts', text: 'Um projeto focado com cineastas locais e a Apex Multimedia Cooperative: desenho participativo, sessões de teste com cinema itinerante em comunidades rurais e questionários estruturados para medir alcance e resposta do público. Um modelo modesto e replicável.' },
+      { scale: 'Internacional · AHRC', title: 'Escravidão e seus legados', funder: 'AHRC Mission Award, colaboração internacional', text: 'Três anos entre Brasil, Gana, Reino Unido e Dominica. Os próprios jovens cineastas fazem os filmes, com sessões on-line entre grupos no Reino Unido, no Brasil e em Serra Leoa. O português fluente de Sam é central na vertente brasileira; a Apex oferece mentoria à distância em Serra Leoa.' }
+    ];
+    const principles = L === 'en' ? [
+      { t: 'Participant involvement', d: 'Participants shape the film: its subjects, its structure and its distribution.' },
+      { t: 'The process is part of the output', d: 'Workshops, edit sessions and feedback screenings have research and impact value in their own right.' },
+      { t: 'Ethics is ongoing', d: 'Risk, consent and representation are revisited throughout production and distribution.' },
+      { t: 'Distribution is designed', d: 'Each project gets a strategy that fits its context and audience.' },
+      { t: 'Budget shapes scope, not quality', d: 'Scale changes length and locations, never the commitment to ethical, participant-led practice.' }
+    ] : [
+      { t: 'Participação real', d: 'Os participantes moldam o filme: seus temas, sua estrutura e sua distribuição.' },
+      { t: 'O processo também é resultado', d: 'Oficinas, sessões de edição e exibições de teste têm valor próprio de pesquisa e impacto.' },
+      { t: 'A ética é contínua', d: 'Riscos, consentimento e representação são revistos ao longo da produção e da distribuição.' },
+      { t: 'A distribuição é planejada', d: 'Cada projeto tem uma estratégia adequada ao seu contexto e público.' },
+      { t: 'O orçamento define o escopo, não a qualidade', d: 'A escala muda a duração e os locais, nunca o compromisso com uma prática ética e participativa.' }
+    ];
+    const ngo = L === 'en' ? [
+      'Document the realities facing the communities you work with, on their own terms',
+      'Develop participants’ filmmaking skills, confidence and career pathways',
+      'Produce shareable content for advocacy, fundraising, policy and public communication',
+      'Give meaningful expression to voices that are routinely marginalised or excluded',
+      'Build connections within communities and internationally through collaborative production',
+      'Influence decision-makers with evidence-based, human-centred storytelling',
+      'Reach audiences in their own language, with dubbed versions in Portuguese and local languages'
+    ] : [
+      'Documentar a realidade das comunidades com as quais vocês trabalham, nos termos delas',
+      'Desenvolver as habilidades, a confiança e os caminhos profissionais dos participantes',
+      'Produzir conteúdo para incidência, captação de recursos, políticas públicas e comunicação',
+      'Dar expressão real a vozes que costumam ser marginalizadas ou excluídas',
+      'Criar conexões nas comunidades e no exterior por meio da produção colaborativa',
+      'Influenciar quem toma decisões com histórias humanas baseadas em evidências',
+      'Chegar ao público na sua própria língua, com versões dubladas em português e em línguas locais'
+    ];
+    return { t: T[L], how, cases, principles, ngo, lang: L, setLang: (l) => this.setState({ lang: l }) };
+  }
+}
+TJ.mount(Component);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story: Lake Volta rough-cut screening · Tamo Junto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tj.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="page">
+<div class="tj">
+<dc-import name="Header" lang="{{lang}}" on-lang="{{setLang}}" active="stories" hint-size="100%,90px"></dc-import>
+
+<article>
+<header class="wrap narrow" style="padding-top:56px;padding-bottom:32px">
+<p style="margin:0 0 16px;font-size:14px"><a href="stories.html">{{t.crumb}}</a> / {{t.place}}</p>
+<h1 class="h1" style="color:#1E2B47;font-size:clamp(32px,4.6vw,54px)">{{t.title}}</h1>
+<p class="lead muted" style="margin:18px 0 0">{{t.standfirst}}</p>
+<p class="muted" style="margin:20px 0 0;font-size:14px">Sam Liebmann · {{t.date}} · {{t.place}}</p>
+</header>
+<div class="wrap" style="max-width:1080px">
+<div data-picture-slot="" style="width:100%;aspect-ratio:16 / 9;background:#D8C9B0;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#5A4E40;font-size:14px">Photo: evening screening on the island</div>
+</div>
+<div class="wrap narrow" style="padding-top:40px;padding-bottom:72px">
+<p class="lead" style="margin:0">{{t.p1}}</p>
+<p class="body" style="margin:20px 0 0;font-size:17px">{{t.p2}}</p>
+<h2 class="h3" style="margin-top:40px;font-size:28px">{{t.h2a}}</h2>
+<p class="body" style="margin:14px 0 0;font-size:17px">{{t.p3}}</p>
+<p class="body" style="margin:20px 0 0;font-size:17px">{{t.p4}}</p>
+<blockquote style="margin:40px 0;padding:8px 0 8px 28px;border-left:4px solid #C8862A;font-family:'Fraunces',Georgia,serif;font-size:clamp(22px,2.6vw,28px);line-height:1.35;color:#1E2B47">{{t.pull}}</blockquote>
+<h2 class="h3" style="font-size:28px">{{t.h2b}}</h2>
+<p class="body" style="margin:14px 0 0;font-size:17px">{{t.p5}}</p>
+<p class="body" style="margin:20px 0 0;font-size:17px">{{t.p6}}</p>
+<div class="card" style="margin-top:44px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 300px;min-width:0">
+<p class="eyebrow" style="margin-bottom:6px">{{t.filmE}}</p>
+<p class="h3" style="font-size:22px">Beyond the Nets · Stolen Children</p>
+</div>
+<a href="films.html" class="btn">{{t.filmBtn}}</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:40px;border-top:1px solid #DCCFB9;padding-top:24px">
+<a href="stories.html" class="more">{{t.back}}</a>
+<a href="work-with-us.html" class="more">{{t.work}}</a>
+</div>
+</div>
+</article>
+
+<dc-import name="Footer" lang="{{lang}}" hint-size="100%,420px"></dc-import>
+</div>
+</template>
+<noscript><p style="padding:24px;font-family:sans-serif">This prototype needs JavaScript turned on.</p></noscript>
+<script src="assets/runtime.js"></script>
+<script src="assets/components.js"></script>
+<script>
+(function(){
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    let lang = 'en';
+    try { lang = localStorage.getItem('tj-lang') || 'en'; } catch (e) {}
+    this.state = { lang };
+  }
+  renderVals() {
+    const L = this.state.lang === 'pt' ? 'pt' : 'en';
+    const T = {
+      en: {
+        crumb: 'Stories', place: 'Ghana', date: '[Date]',
+        title: 'A cinema in the middle of the village: taking the rough cut back to Lake Volta',
+        standfirst: 'Before we finished our Ghana films, we took them back to the island community they are about, dubbed into two local languages, for an evening screening and a conversation that ran for hours.',
+        p1: 'Fishing communities on Lake Volta have for years been talked about, criminalised and misrepresented in mainstream media, accused of child trafficking and subjected to so-called rescue missions. They had never meaningfully been consulted about how their lives were being depicted.',
+        p2: 'Our films, made with University of Bristol researchers and co-produced with Apex Multimedia Cooperative from Sierra Leone, argue that exploitation is real but structural: rooted in poverty, in the hard choices families face, and in traditions of passing on fishing knowledge across generations. The rough-cut screening was our attempt to test that argument with the people it concerns.',
+        h2a: 'Setting up the screening',
+        p3: 'With an impact grant from the University of Bristol, the team travelled back to the island, home to around a thousand people, with no electricity other than some solar. Apex brought the mobile cinema kit it uses across rural Sierra Leone, and a cinema went up in the middle of the village for the evening.',
+        p4: 'First the film had to be dubbed into two local languages that no AI translation tool covers. That meant working closely with members of the community to produce a translation that was accurate and culturally right.',
+        pull: 'Distribution is not the end of the process. It is part of it.',
+        h2b: 'Listening to the audience',
+        p5: 'The community watched the film. The local MP came too, crossing to the island by motorised canoe at night, along with others from local government. The questions afterwards were designed for honest answers, not approval: is this fair, is it accurate, what is wrong or missing?',
+        p6: 'We revised the edit on the basis of that feedback before finalising the films. It is resource-intensive and logistically demanding. When a community has been excluded from, and harmed by, the stories told about it, we believe it is non-negotiable.',
+        filmE: 'The films', filmBtn: 'See the films', back: '← All stories', work: 'How we work with researchers →'
+      },
+      pt: {
+        crumb: 'Histórias', place: 'Gana', date: '[Data]',
+        title: 'Um cinema no meio da aldeia: levando o primeiro corte de volta ao Lago Volta',
+        standfirst: 'Antes de finalizar nossos filmes em Gana, nós os levamos de volta à comunidade da ilha que eles retratam, dublados em duas línguas locais, para uma sessão à noite e uma conversa que durou horas.',
+        p1: 'Há anos, as comunidades pesqueiras do Lago Volta são comentadas, criminalizadas e mal representadas pela grande mídia, acusadas de tráfico de crianças e submetidas às chamadas missões de resgate. Elas nunca tinham sido consultadas de verdade sobre como suas vidas eram retratadas.',
+        p2: 'Nossos filmes, feitos com pesquisadores da University of Bristol e coproduzidos com a Apex Multimedia Cooperative, de Serra Leoa, defendem que a exploração existe, mas é estrutural: está enraizada na pobreza, nas escolhas difíceis das famílias e na tradição de transmitir o conhecimento da pesca entre gerações. A sessão do primeiro corte foi nossa forma de testar esse argumento com as pessoas envolvidas.',
+        h2a: 'Montando a sessão',
+        p3: 'Com uma verba de impacto da University of Bristol, a equipe voltou à ilha, onde vivem cerca de mil pessoas, sem eletricidade além de um pouco de energia solar. A Apex levou o kit de cinema itinerante que usa em toda a Serra Leoa rural, e um cinema foi montado no meio da aldeia naquela noite.',
+        p4: 'Antes, o filme precisou ser dublado em duas línguas locais que nenhuma ferramenta de tradução por IA cobre. Isso exigiu trabalhar de perto com membros da comunidade para chegar a uma tradução precisa e culturalmente adequada.',
+        pull: 'A distribuição não é o fim do processo. Ela faz parte dele.',
+        h2b: 'Ouvindo o público',
+        p5: 'A comunidade assistiu ao filme. O deputado local também veio, atravessando até a ilha de canoa a motor durante a noite, junto com outras pessoas do governo local. As perguntas depois da sessão buscavam respostas sinceras, não aprovação: isto é justo, é preciso, o que está errado ou faltando?',
+        p6: 'Revisamos a edição com base nesse retorno antes de finalizar os filmes. É um trabalho caro e logisticamente difícil. Quando uma comunidade foi excluída e prejudicada pelas histórias contadas sobre ela, acreditamos que é inegociável.',
+        filmE: 'Os filmes', filmBtn: 'Ver os filmes', back: '← Todas as histórias', work: 'Como trabalhamos com pesquisadores →'
+      }
+    };
+    return { t: T[L], lang: L, setLang: (l) => this.setState({ lang: l }) };
+  }
+}
+TJ.mount(Component);
+})();
+</script>
+</body>
+</html>
